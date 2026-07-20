@@ -63,7 +63,6 @@
                     linear-gradient(180deg, var(--bg-1), var(--bg-2));
         }
 
-        /* ambient background orbs — subtle signature touch, ignored by users with reduced motion */
         .bg-orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;opacity:.28;}
         .bg-orb.o1{width:420px;height:420px;top:-140px;left:-120px;background:var(--purple);animation:drift1 22s ease-in-out infinite;}
         .bg-orb.o2{width:380px;height:380px;bottom:-160px;right:-100px;background:var(--blue);animation:drift2 26s ease-in-out infinite;}
@@ -81,7 +80,6 @@
         body.anim-off .fade-in{animation:none !important;}
         body.anim-off *{transition-duration:.05s !important;}
 
-        /* ---------- SECTION EYEBROWS ---------- */
         .section-eyebrow{
             display:flex;align-items:center;gap:9px;
             font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
@@ -91,7 +89,6 @@
         .section-eyebrow::before{content:'';width:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--blue));flex-shrink:0;}
         .section-eyebrow span.count{margin-left:auto;color:var(--ink-faint);font-weight:700;letter-spacing:.3px;}
 
-        /* ---------- HEADER ---------- */
         .topbar{
             display:flex;align-items:center;justify-content:space-between;
             background:var(--card);
@@ -107,20 +104,25 @@
             z-index: 50;
         }
         .device-id{display:flex;align-items:center;gap:14px;}
-        .device-thumb{
-            width:52px;height:52px;border-radius:16px;
-            background:linear-gradient(155deg,#2b2740,#161425 70%);
+        .device-thumb-frame{
+            width:38px;height:60px;border-radius:5px;
+            background:linear-gradient(155deg,#151319,#050508 65%);
             display:flex;align-items:center;justify-content:center;
-            color:#c9bdff;flex-shrink:0;position:relative;
+            flex-shrink:0;position:relative;padding:4px 3px;
+            box-shadow:0 14px 26px -14px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,255,255,.05);
         }
-        .device-thumb::after{
-            content:'';position:absolute;inset:-7px;border-radius:20px;z-index:-1;
+        .device-thumb-frame::before{
+            content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);
+            width:10px;height:2px;border-radius:2px;background:rgba(255,255,255,.16);z-index:2;
+        }
+        .device-thumb-frame::after{
+            content:'';position:absolute;inset:-7px;border-radius:16px;z-index:-1;
             background:radial-gradient(circle,var(--purple) 0%,transparent 72%);
             opacity:.4;filter:blur(9px);
             animation:heartbeat 2.6s ease-in-out infinite;
         }
         @keyframes heartbeat{0%,100%{opacity:.25;transform:scale(.92);}50%{opacity:.55;transform:scale(1.08);}}
-        .device-thumb .icon{width:26px;height:26px;}
+        .device-thumb-frame img{width:100%;height:100%;object-fit:cover;border-radius:7px;display:block;}
         .device-meta h1{font-size:17px;margin:0 0 4px;font-weight:700;letter-spacing:-.2px;}
         .status-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
         .pill{
@@ -218,13 +220,11 @@
         .mini-action-btn:hover{color:var(--purple);border-color:var(--purple);}
         .mini-action-btn.danger:hover{color:var(--red);border-color:var(--red);}
 
-        /* ---------- STAT CARDS ---------- */
         .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;position:relative;z-index:1;}
         @media (max-width:880px){.grid3{grid-template-columns:1fr;}}
         .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px;position:relative;z-index:1;}
         @media (max-width:880px){.grid2{grid-template-columns:1fr;}}
 
-        /* net speed card */
         .net-row{display:flex;gap:14px;margin-top:6px;}
         .net-item{flex:1;background:var(--surface-soft);border:1px solid var(--card-border);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
         .net-item .net-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.3px;}
@@ -236,7 +236,6 @@
         .gpu-sub-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--ink-soft);font-weight:600;}
         .gpu-sub-row .icon{width:14px;height:14px;}
 
-        /* health score badge in header */
         .health-badge{
             display:flex;align-items:center;gap:9px;background:var(--surface-soft);
             border:1px solid var(--card-border);border-radius:16px;padding:6px 14px 6px 8px;
@@ -250,7 +249,6 @@
         .health-text .h-score{font-size:13px;font-weight:800;}
         .health-text .h-label{font-size:10px;color:var(--ink-faint);font-weight:700;}
 
-        /* storage donut */
         .donut-wrap{position:relative;width:112px;height:112px;flex-shrink:0;}
         .donut-wrap svg{width:100%;height:100%;transform:rotate(-90deg);}
         .donut-seg{fill:none;stroke-width:13;transition:stroke-dasharray .7s cubic-bezier(.4,0,.2,1);}
@@ -291,7 +289,6 @@
         .stat-main .sub{margin-top:10px;font-size:13px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;font-weight:600;}
         .sub .icon{width:14px;height:14px;}
 
-        /* battery ring */
         .ring-wrap{position:relative;width:118px;height:118px;flex-shrink:0;}
         .ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);}
         .ring-bg{fill:none;stroke:var(--track-bg);stroke-width:10;}
@@ -299,11 +296,9 @@
         .ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--purple);}
         .ring-center .icon{width:26px;height:26px;}
 
-        /* signal bars */
         .bars-wrap{display:flex;align-items:flex-end;gap:5px;height:70px;flex-shrink:0;}
         .bar{width:11px;border-radius:5px 5px 2px 2px;background:var(--track-bg);transition:height .6s cubic-bezier(.4,0,.2,1), background .4s ease;}
 
-        /* temp gauge */
         .gauge-wrap{position:relative;width:118px;height:78px;flex-shrink:0;}
         .gauge-wrap svg{width:100%;height:100%;overflow:visible;}
         .gauge-label{position:absolute;bottom:-14px;left:0;font-size:9.5px;color:var(--ink-faint);font-weight:700;}
@@ -318,21 +313,28 @@
         .chip .icon{width:13px;height:13px;}
         .chip.active{background:rgba(79,123,255,.14);border-color:rgba(79,123,255,.35);color:var(--blue);}
 
-        /* ---------- CHARTS ---------- */
-        .chart-card{padding:18px 20px 14px;}
-        .chart-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+        .chart-card{padding:18px 20px 14px;position:relative;isolation:isolate;}
+        .chart-card::after{
+            content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+            background-image:linear-gradient(var(--chart-grid-color,rgba(124,92,255,.06)) 1px,transparent 1px),
+            linear-gradient(90deg,var(--chart-grid-color,rgba(124,92,255,.06)) 1px,transparent 1px);
+            background-size:22px 22px;
+            mask-image:radial-gradient(ellipse 100% 90% at 50% 0%, #000 45%, transparent 90%);
+            -webkit-mask-image:radial-gradient(ellipse 100% 90% at 50% 0%, #000 45%, transparent 90%);
+            opacity:.7;
+        }
+        .chart-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;position:relative;z-index:1;}
         .chart-title{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px;}
         .chart-title .dot{width:6px;height:6px;border-radius:50%;}
         .live-tag{font-size:10.5px;color:var(--ink-faint);display:flex;align-items:center;gap:4px;font-weight:700;}
-        .chart-svg{width:100%;height:150px;display:block;overflow:visible;}
-        .chart-line{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;}
-        .chart-fill{opacity:.16;}
-        .grid-line{stroke:var(--track-bg);stroke-width:1;}
+        .chart-svg{width:100%;height:150px;display:block;overflow:visible;position:relative;z-index:1;}
+        .chart-line{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+        .chart-fill{opacity:.22;}
+        .grid-line{stroke:var(--track-bg);stroke-width:1;stroke-dasharray:3 5;}
         .axis-label{font-size:9px;fill:var(--ink-faint);font-family:inherit;}
         .value-bubble{font-size:11px;font-weight:800;fill:#fff;}
-        .x-labels{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink-faint);margin-top:4px;padding:0 2px;}
+        .x-labels{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink-faint);margin-top:4px;padding:0 2px;position:relative;z-index:1;}
 
-        /* ---------- DEVICE INFO + LIVE SCREEN (side by side) ---------- */
         .info-mirror-row{display:flex;gap:16px;align-items:stretch;margin-bottom:16px;flex-wrap:wrap;}
         .info-mirror-row .mirror-card{flex:1 1 0;min-width:260px;margin-bottom:0;display:flex;flex-direction:column;}
         .info-mirror-row .device-info-card{flex:1 1 0;min-width:260px;margin-bottom:0;}
@@ -349,7 +351,6 @@
         .info-value{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.1px;}
         .info-value.mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;font-size:13px;}
 
-        /* ---------- LIVE SCREEN MIRROR ---------- */
         .mirror-card{margin-bottom:16px;}
         .mirror-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;}
         .mirror-head-row .card-head{margin-bottom:0;}
@@ -364,8 +365,7 @@
         .detail-btn:active{transform:scale(.96);}
         .mirror-body{display:flex;justify-content:center;align-items:center;flex:1;}
 
-        /* ---------- 3D DÖNDÜRÜLEBİLİR TABLET ---------- */
-        .tablet-3d-scene{width:170px;height:232px;flex-shrink:0;margin:0 auto;perspective:1000px;}
+        .tablet-3d-scene{width:174px;height:296px;flex-shrink:0;margin:0 auto;perspective:1000px;}
         .tablet-3d-inner{
             position:relative;width:100%;height:100%;
             transform-style:preserve-3d;
@@ -412,13 +412,12 @@
         .tablet-screen .screen-empty .icon{width:24px;height:24px;}
         .tablet-screen .screen-empty span{font-size:10px;font-weight:600;line-height:1.35;}
         .screen-live-tag{
-            position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:4px;
-            background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font-size:9px;font-weight:800;
-            padding:3px 8px 3px 6px;border-radius:999px;letter-spacing:.3px;z-index:2;
+            position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:3px;
+            background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font-size:7.5px;font-weight:800;
+            padding:2px 6px 2px 5px;border-radius:999px;letter-spacing:.25px;z-index:2;
         }
-        .screen-live-tag .dot{width:4px;height:4px;background:var(--red);}
+        .screen-live-tag .dot{width:3.5px;height:3.5px;background:var(--red);}
 
-        /* ---------- DETAIL MODAL (canlı izleme büyük görünüm) ---------- */
         .detail-modal-overlay{
             position:fixed;inset:0;background:rgba(6,5,14,.66);backdrop-filter:blur(6px);
             display:none;align-items:center;justify-content:center;z-index:10000;padding:20px;
@@ -435,26 +434,36 @@
         .detail-modal-overlay.show .detail-modal{transform:translateY(0) scale(1);}
         .detail-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;}
         .detail-modal-head h3{margin:0;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;}
+        .detail-head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+        .detail-info-toggle-btn{
+            display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+            padding:8px 14px;border-radius:999px;border:1px solid var(--card-border);
+            background:var(--surface-soft);color:var(--ink-soft);cursor:pointer;
+            transition:all .15s ease;flex-shrink:0;white-space:nowrap;
+        }
+        .detail-info-toggle-btn .icon{width:14px;height:14px;}
+        .detail-info-toggle-btn:hover{color:var(--purple);border-color:var(--purple);box-shadow:0 6px 16px -8px rgba(124,92,255,.5);}
+        .detail-info-toggle-btn.active{background:rgba(124,92,255,.14);border-color:rgba(124,92,255,.35);color:var(--purple);}
         .detail-close-btn{
             width:36px;height:36px;border-radius:12px;border:1px solid var(--card-border);
             background:var(--surface-soft);color:var(--ink-soft);display:flex;align-items:center;justify-content:center;
             cursor:pointer;flex-shrink:0;transition:all .15s ease;
         }
         .detail-close-btn:hover{color:var(--red);border-color:var(--red);}
-        .detail-body{display:flex;gap:22px;flex-wrap:wrap;}
+        .detail-body{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;}
         .detail-screen-col{flex:0 0 auto;display:flex;justify-content:center;}
         .tablet-frame-lg{
-            position:relative;width:240px;height:328px;flex-shrink:0;
+            position:relative;width:260px;height:468px;flex-shrink:0;
             background:linear-gradient(155deg,#151319,#050508 65%);
-            border-radius:30px;padding:14px 10px;
-            box-shadow:0 24px 48px -20px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,255,255,.04);
+            border-radius:34px;padding:16px 10px;
+            box-shadow:0 30px 60px -22px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.05);
         }
         .tablet-frame-lg::before{
-            content:'';position:absolute;top:7px;left:50%;transform:translateX(-50%);
-            width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.14);
+            content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);
+            width:40px;height:4.5px;border-radius:3px;background:rgba(255,255,255,.14);
         }
         .tablet-screen-lg{
-            position:relative;width:100%;height:100%;border-radius:16px;overflow:hidden;
+            position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;
             background:#000;display:flex;align-items:center;justify-content:center;
         }
         .tablet-screen-lg img{width:100%;height:100%;object-fit:cover;display:block;}
@@ -463,7 +472,8 @@
         }
         .tablet-screen-lg .screen-empty .icon{width:30px;height:30px;}
         .tablet-screen-lg .screen-empty span{font-size:12px;font-weight:600;line-height:1.4;}
-        .detail-info-col{flex:1 1 260px;min-width:240px;display:flex;flex-direction:column;gap:10px;}
+        .detail-info-col{flex:1 1 260px;min-width:240px;display:none;flex-direction:column;gap:10px;}
+        .detail-info-col.show{display:flex;}
         .detail-stat-row{
             display:flex;align-items:center;justify-content:space-between;gap:10px;
             background:var(--surface-soft);border:1px solid var(--card-border);border-radius:14px;padding:11px 14px;
@@ -472,7 +482,6 @@
         .detail-stat-row .dl .icon{width:14px;height:14px;}
         .detail-stat-row .dv{font-size:14px;font-weight:800;color:var(--ink);}
 
-        /* ---------- BOTTOM STATS ---------- */
         .stats-strip{
             background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius-lg);
             box-shadow:var(--shadow);
@@ -495,15 +504,22 @@
         .ip-row{display:flex;align-items:center;gap:7px;}
         .ip-row .mini-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
         .ip-flag-btn{
-            width:23px;height:23px;border-radius:7px;border:1px solid var(--card-border);
-            background:var(--surface-soft);font-size:12.5px;line-height:1;cursor:pointer;flex-shrink:0;
-            display:flex;align-items:center;justify-content:center;
-            transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+            width:23px;height:16px;border-radius:4px;border:1px solid var(--card-border);
+            background:var(--surface-soft);font-size:11px;line-height:1;flex-shrink:0;
+            display:flex;align-items:center;justify-content:center;overflow:hidden;
         }
-        .ip-flag-btn:hover{transform:scale(1.1);box-shadow:0 6px 14px -8px rgba(124,92,255,.55);border-color:var(--purple);}
-        .ip-flag-btn:active{transform:scale(.92);}
-        .ip-flag-btn:disabled{cursor:default;opacity:.55;}
-        .ip-flag-btn:disabled:hover{transform:none;box-shadow:none;border-color:var(--card-border);}
+        .ip-flag-btn img{width:100%;height:100%;object-fit:cover;display:block;}
+        .ip-loc-btn{
+            width:23px;height:23px;border-radius:7px;border:1px solid var(--card-border);
+            background:var(--surface-soft);cursor:pointer;flex-shrink:0;color:var(--ink-soft);
+            display:flex;align-items:center;justify-content:center;
+            transition:transform .15s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease;
+        }
+        .ip-loc-btn .icon{width:13px;height:13px;}
+        .ip-loc-btn:hover{transform:scale(1.1);box-shadow:0 6px 14px -8px rgba(124,92,255,.55);border-color:var(--purple);color:var(--purple);}
+        .ip-loc-btn:active{transform:scale(.92);}
+        .ip-loc-btn:disabled{cursor:default;opacity:.55;}
+        .ip-loc-btn:disabled:hover{transform:none;box-shadow:none;border-color:var(--card-border);color:var(--ink-soft);}
 
         .footer-note{
             text-align:center;font-size:12px;color:var(--ink-faint);margin-top:22px;
@@ -513,7 +529,6 @@
 
         ::selection{background:#d9ccff;}
 
-        /* ---------- CONNECTION BADGE ---------- */
         .conn-badge{
             display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
             padding:3px 10px 3px 8px;border-radius:999px;background:rgba(124,92,255,.14);color:var(--ink-faint);
@@ -524,12 +539,32 @@
         .conn-badge.demo{background:rgba(255,138,76,.16);color:var(--orange);}
         .conn-badge .dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
 
-        /* ================= MOBİL DÜZEN İYİLEŞTİRMELERİ ================= */
+        .toggle-charts-btn{
+            all:unset;
+            display:flex;align-items:center;gap:9px;width:100%;
+            font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
+            color:var(--purple);margin:30px 4px 12px;cursor:pointer;box-sizing:border-box;
+            -webkit-tap-highlight-color:transparent;
+        }
+        .toggle-charts-btn:first-of-type{margin-top:0;}
+        .toggle-charts-btn::before{content:'';width:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--blue));flex-shrink:0;}
+        .toggle-charts-btn #icToggleCharts{width:14px;height:14px;margin-left:auto;transition:transform .25s ease;flex-shrink:0;}
+        .toggle-charts-btn.open #icToggleCharts{transform:rotate(180deg);}
+        .toggle-charts-btn:hover{color:var(--purple-2);}
+        .toggle-charts-btn:focus-visible{outline:2px solid var(--purple);outline-offset:3px;border-radius:6px;}
+        .toggle-charts-hint{
+            font-size:10px;font-weight:700;letter-spacing:.2px;text-transform:none;
+            color:var(--ink-faint);flex-shrink:0;
+        }
+
         @media (max-width:760px){
             body{padding:16px 12px 44px;}
             .topbar{padding:12px 14px;border-radius:20px;gap:10px;}
             .device-meta h1{font-size:15.5px;}
-            .health-badge{margin-left:0;padding:5px 10px 5px 6px;order:3;flex:1 1 100%;justify-content:space-between;}
+            .health-badge{margin-left:0;padding:4px 10px 4px 5px;order:3;flex:0 0 auto;gap:7px;}
+            .health-ring-mini{width:26px;height:26px;}
+            .health-text .h-score{font-size:11.5px;}
+            .health-text .h-label{font-size:9px;}
             .top-actions{order:2;margin-left:auto;}
             .device-id{flex:1 1 auto;min-width:0;}
             .status-row{gap:6px;}
@@ -564,9 +599,12 @@
             .detail-btn{font-size:11px;padding:6px 10px;}
             .detail-body{flex-direction:column;align-items:center;}
             .detail-screen-col{width:100%;}
-            .tablet-frame-lg{width:190px;height:260px;}
+            .tablet-frame-lg{width:210px;height:378px;}
             .detail-modal{padding:16px;border-radius:20px;}
+            .detail-modal-head{flex-wrap:wrap;}
+            .detail-info-toggle-btn{font-size:11px;padding:7px 11px;}
             .net-row{flex-direction:column;}
+            .toggle-charts-hint{display:none;}
         }
         @media (max-width:420px){
             .top-actions{gap:6px;}
@@ -579,7 +617,6 @@
 </head>
 <body data-theme="dark">
 <script>
-    /* Anti-flash theme restore — runs before the rest of body paints */
     (function(){
         try{
             var saved = localStorage.getItem('t220-theme');
@@ -592,10 +629,11 @@
 <div class="panel-backdrop" id="panelBackdrop"></div>
 <div class="wrap">
 
-    <!-- HEADER -->
     <div class="topbar fade-in">
         <div class="device-id">
-            <div class="device-thumb" id="deviceThumb"></div>
+            <div class="device-thumb-frame" id="deviceThumbFrame">
+                <img src="https://i.pinimg.com/736x/8e/dc/2d/8edc2de85fc7bbca428b1c44ec098d82.jpg" alt="Cihaz görseli">
+            </div>
             <div class="device-meta">
                 <h1 id="deviceName">Galaxy T-220</h1>
                 <div class="status-row">
@@ -720,9 +758,11 @@
         </div>
     </div>
 
-    <div class="section-eyebrow fade-in">Anlık Durum</div>
+    <button class="toggle-charts-btn fade-in" id="toggleChartsBtn" type="button" aria-expanded="false">
+        <span id="toggleChartsLabel">Geçmiş Grafikleri Göster</span>
+        <span class="icon" id="icToggleCharts"></span>
+    </button>
 
-    <!-- TOP STAT CARDS -->
     <div class="grid3">
         <div class="card stat-card fade-in" style="animation-delay:.05s;--accent-grad:linear-gradient(90deg,var(--purple),var(--purple-2) 60%,transparent);">
             <div class="stat-main">
@@ -786,41 +826,41 @@
         </div>
     </div>
 
-    <div class="section-eyebrow fade-in">Geçmiş Grafikler</div>
+    <div id="chartsSection" style="display:none;">
+        <div class="section-eyebrow fade-in">Geçmiş Grafikler</div>
 
-    <!-- LINE CHARTS -->
-    <div class="grid3">
-        <div class="card chart-card fade-in" style="animation-delay:.2s;--accent-grad:linear-gradient(90deg,var(--green),transparent);">
-            <div class="chart-top">
-                <div class="chart-title"><span class="dot" style="background:var(--green);"></span>ŞARJ SEVİYESİ (%)</div>
-                <div class="live-tag"><span class="dot pulse" style="background:var(--green);width:5px;height:5px;"></span>Canlı</div>
+        <div class="grid3">
+            <div class="card chart-card fade-in" style="animation-delay:.2s;--accent-grad:linear-gradient(90deg,var(--green),transparent);--chart-grid-color:rgba(34,197,139,.09);">
+                <div class="chart-top">
+                    <div class="chart-title"><span class="dot" style="background:var(--green);"></span>ŞARJ SEVİYESİ (%)</div>
+                    <div class="live-tag"><span class="dot pulse" style="background:var(--green);width:5px;height:5px;"></span>Canlı</div>
+                </div>
+                <svg class="chart-svg" id="chartBattery" viewBox="0 0 320 150" preserveAspectRatio="none"></svg>
+                <div class="x-labels" id="xlabBattery"></div>
             </div>
-            <svg class="chart-svg" id="chartBattery" viewBox="0 0 320 150" preserveAspectRatio="none"></svg>
-            <div class="x-labels" id="xlabBattery"></div>
-        </div>
 
-        <div class="card chart-card fade-in" style="animation-delay:.25s;--accent-grad:linear-gradient(90deg,var(--blue),transparent);">
-            <div class="chart-top">
-                <div class="chart-title"><span class="dot" style="background:var(--blue);"></span>SİNYAL GÜCÜ (dBm)</div>
-                <div class="live-tag"><span class="dot pulse" style="background:var(--blue);width:5px;height:5px;"></span>Canlı</div>
+            <div class="card chart-card fade-in" style="animation-delay:.25s;--accent-grad:linear-gradient(90deg,var(--blue),transparent);--chart-grid-color:rgba(79,123,255,.09);">
+                <div class="chart-top">
+                    <div class="chart-title"><span class="dot" style="background:var(--blue);"></span>SİNYAL GÜCÜ (dBm)</div>
+                    <div class="live-tag"><span class="dot pulse" style="background:var(--blue);width:5px;height:5px;"></span>Canlı</div>
+                </div>
+                <svg class="chart-svg" id="chartSignal" viewBox="0 0 320 150" preserveAspectRatio="none"></svg>
+                <div class="x-labels" id="xlabSignal"></div>
             </div>
-            <svg class="chart-svg" id="chartSignal" viewBox="0 0 320 150" preserveAspectRatio="none"></svg>
-            <div class="x-labels" id="xlabSignal"></div>
-        </div>
 
-        <div class="card chart-card fade-in" style="animation-delay:.3s;--accent-grad:linear-gradient(90deg,var(--orange),transparent);">
-            <div class="chart-top">
-                <div class="chart-title"><span class="dot" style="background:var(--orange);"></span>SICAKLIK (°C)</div>
-                <div class="live-tag"><span class="dot pulse" style="background:var(--orange);width:5px;height:5px;"></span>Canlı</div>
+            <div class="card chart-card fade-in" style="animation-delay:.3s;--accent-grad:linear-gradient(90deg,var(--orange),transparent);--chart-grid-color:rgba(255,138,76,.09);">
+                <div class="chart-top">
+                    <div class="chart-title"><span class="dot" style="background:var(--orange);"></span>SICAKLIK (°C)</div>
+                    <div class="live-tag"><span class="dot pulse" style="background:var(--orange);width:5px;height:5px;"></span>Canlı</div>
+                </div>
+                <svg class="chart-svg" id="chartTemp" viewBox="0 0 320 150" preserveAspectRatio="none"></svg>
+                <div class="x-labels" id="xlabTemp"></div>
             </div>
-            <svg class="chart-svg" id="chartTemp" viewBox="0 0 320 150" preserveAspectRatio="none"></svg>
-            <div class="x-labels" id="xlabTemp"></div>
         </div>
     </div>
 
     <div class="section-eyebrow fade-in">Cihaz Bilgileri &amp; Ekran Yansıtma</div>
 
-    <!-- LIVE SCREEN MIRROR + DEVICE INFO (side by side) -->
     <div class="info-mirror-row fade-in" style="animation-delay:.2s;">
         <div class="card mirror-card" style="--accent-grad:linear-gradient(90deg,var(--red),var(--purple) 55%,transparent);">
             <div class="mirror-head-row">
@@ -845,7 +885,6 @@
                                 <span class="tablet-back-logo">SAMSUNG</span>
                             </div>
                         </div>
-                        <span class="tablet-3d-hint">↻ Çevirmek için sürükleyin</span>
                     </div>
                 </div>
             </div>
@@ -871,7 +910,6 @@
 
     <div class="section-eyebrow fade-in">Performans &amp; Ağ</div>
 
-    <!-- GPU + NETWORK SPEED + STORAGE BREAKDOWN -->
     <div class="grid3">
         <div class="card stat-card fade-in" style="animation-delay:.32s;--accent-grad:linear-gradient(90deg,var(--purple),#c9a4ff 60%,transparent);">
             <div class="stat-main">
@@ -925,7 +963,6 @@
 
     <div class="section-eyebrow fade-in">Sistem Özeti</div>
 
-    <!-- BOTTOM STRIP -->
     <div class="stats-strip fade-in" style="animation-delay:.35s;">
         <div class="mini-stat">
             <div class="mini-head"><span class="icon" id="icCpu"></span>CPU KULLANIMI</div>
@@ -947,7 +984,11 @@
             <div class="mini-head"><span class="icon" id="icIp"></span>IP ADRESİ</div>
             <div class="ip-row">
                 <div class="mini-value" id="ipValue" style="font-size:16px;">192.168.1.45</div>
-                <button class="ip-flag-btn" id="ipFlagBtn" title="Konum bilgisi yükleniyor…">🏳️</button>
+                <div class="ip-flag-btn" id="ipFlagBtn" title="Konum bilgisi yükleniyor…">
+                    <img id="ipFlagImg" alt="" style="display:none;">
+                    <span id="ipFlagPlaceholder">🏳️</span>
+                </div>
+                <button class="ip-loc-btn" id="ipLocBtn" title="Konum bilgisi yükleniyor…" disabled><span class="icon" id="icIpLoc"></span></button>
             </div>
             <div class="mini-sub">Wi-Fi</div>
         </div>
@@ -966,12 +1007,14 @@
     <div class="footer-note">Tüm veriler Firebase Realtime Database üzerinden anlık olarak güncellenmektedir.</div>
 </div>
 
-<!-- DETAY MODAL: Canlı ekranı ve cihaz özet verilerini büyük görünümde göster -->
 <div class="detail-modal-overlay" id="detailModalOverlay">
     <div class="detail-modal">
         <div class="detail-modal-head">
-            <h3><span class="icon" id="icDetailHead"></span>Canlı Ekran · Detaylı İzleme</h3>
-            <button class="detail-close-btn" id="detailCloseBtn"></button>
+            <h3><span class="icon" id="icDetailHead"></span>Detaylı İzleme</h3>
+            <div class="detail-head-actions">
+                <button class="detail-info-toggle-btn" id="detailInfoToggleBtn"><span class="icon" id="icDetailInfoToggle"></span><span id="detailInfoToggleLabel">Bilgileri Göster</span></button>
+                <button class="detail-close-btn" id="detailCloseBtn"></button>
+            </div>
         </div>
         <div class="detail-body">
             <div class="detail-screen-col">
@@ -986,7 +1029,7 @@
                     </div>
                 </div>
             </div>
-            <div class="detail-info-col">
+            <div class="detail-info-col" id="detailInfoCol">
                 <div class="detail-stat-row"><span class="dl"><span class="icon" id="icDBattery"></span>Şarj Durumu</span><span class="dv" id="dBattery">—</span></div>
                 <div class="detail-stat-row"><span class="dl"><span class="icon" id="icDSignal"></span>Sinyal Gücü</span><span class="dv" id="dSignal">—</span></div>
                 <div class="detail-stat-row"><span class="dl"><span class="icon" id="icDTemp"></span>Sıcaklık</span><span class="dv" id="dTemp">—</span></div>
@@ -998,10 +1041,21 @@
     </div>
 </div>
 
+<div class="detail-modal-overlay" id="mapModalOverlay">
+    <div class="detail-modal" style="max-width:640px;">
+        <div class="detail-modal-head">
+            <h3><span class="icon" id="icMapHead"></span>Konum</h3>
+            <button class="detail-close-btn" id="mapCloseBtn"></button>
+        </div>
+        <div style="border-radius:16px;overflow:hidden;height:60vh;min-height:320px;background:var(--surface-soft);">
+            <iframe id="mapIframe" src="" style="width:100%;height:100%;border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-    /* ============ SVG ICONS ============ */
     const ICONS = {
         tablet:`<svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><circle cx="12" cy="18.2" r=".6" fill="currentColor" stroke="none"/></svg>`,
         activity:`<svg class="icon" viewBox="0 0 24 24"><path d="M3 12h4l2 8 6-16 2 8h4"/></svg>`,
@@ -1028,6 +1082,8 @@
         image:`<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.7"/><path d="M21 15l-5-5-9 9"/></svg>`,
         expand:`<svg class="icon" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4"/><path d="M16 3h4a1 1 0 0 1 1 1v4"/><path d="M8 21H4a1 1 0 0 1-1-1v-4"/><path d="M16 21h4a1 1 0 0 0 1-1v-4"/></svg>`,
         close:`<svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>`,
+        pin:`<svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-7.5 7-12a7 7 0 0 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>`,
+        chevron:`<svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>`,
     };
     function ic(id,name){document.getElementById(id).innerHTML = ICONS[name];}
     ic('icBattery','battery'); ic('icBolt','bolt'); ic('icSignalHead','signal'); ic('icWifi','wifi');
@@ -1037,16 +1093,31 @@
     ic('icStorageHead','storage'); ic('icMirrorHead','cast'); ic('icScreenEmpty','image');
     ic('icDetailBtn','expand'); ic('icDetailHead','cast'); ic('icScreenEmptyLg','image');
     ic('icDBattery','battery'); ic('icDSignal','signal'); ic('icDTemp','thermo'); ic('icDCpu','cpu'); ic('icDNet','speedometer'); ic('icDConn','wifi');
+    ic('icIpLoc','pin'); ic('icMapHead','pin');
+    ic('icToggleCharts','chevron');
+    ic('icDetailInfoToggle','info');
     document.getElementById('gpuRingIcon').innerHTML = ICONS.gpu;
     document.getElementById('liveBtn').innerHTML = ICONS.activity;
     document.getElementById('testBtn').innerHTML = ICONS.flask + '<span class="badge dotbadge" id="testBadge" style="display:none;"></span>';
     document.getElementById('bellBtn').innerHTML = ICONS.bell + '<span class="badge" id="bellBadge" style="display:none;">0</span>';
     document.getElementById('settingsBtn').innerHTML = ICONS.settings;
     document.getElementById('ringIcon').innerHTML = ICONS.bolt;
-    document.getElementById('deviceThumb').innerHTML = ICONS.tablet;
     document.getElementById('detailCloseBtn').innerHTML = ICONS.close;
+    document.getElementById('mapCloseBtn').innerHTML = ICONS.close;
 
-    /* ============ MODERN UI SOUND EFFECTS (Web Audio, no files) ============ */
+    const toggleChartsBtn = document.getElementById('toggleChartsBtn');
+    const chartsSection = document.getElementById('chartsSection');
+    const toggleChartsLabel = document.getElementById('toggleChartsLabel');
+    let chartsOpen = false;
+    toggleChartsBtn.addEventListener('click', ()=>{
+        chartsOpen = !chartsOpen;
+        chartsSection.style.display = chartsOpen ? '' : 'none';
+        toggleChartsBtn.classList.toggle('open', chartsOpen);
+        toggleChartsBtn.setAttribute('aria-expanded', String(chartsOpen));
+        toggleChartsLabel.textContent = chartsOpen ? 'Geçmiş Grafikleri Gizle' : 'Geçmiş Grafikleri Göster';
+        sfxTap();
+    });
+
     let audioCtx = null;
     function ensureCtx(){ if(!audioCtx){ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); } if(audioCtx.state==='suspended'){audioCtx.resume();} }
     function playTone(freq, duration, peakGain, type){
@@ -1072,7 +1143,6 @@
     function sfxConnect(){ playTone(640,0.08,0.04,'sine'); setTimeout(()=>playTone(860,0.1,0.045,'sine'),75); setTimeout(()=>playTone(1080,0.12,0.04,'sine'),150); }
     function sfxAlert(){ playTone(880,0.07,0.05,'triangle'); setTimeout(()=>playTone(660,0.09,0.045,'triangle'),90); }
 
-    /* ============ SETTINGS (persisted) ============ */
     const SETTINGS_KEY = 't220-settings';
     const DEFAULT_SETTINGS = {
         theme:'dark', sound:true, live:true, notify:true, reconnect:true,
@@ -1092,7 +1162,6 @@
         try{ localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }catch(e){}
     }
 
-    /* ============ SINGLE DEVICE STATE ============ */
     const DEVICE = {
         name:'Galaxy T-220', icon:'tablet',
         battery:87, charging:true, signal:-65,
@@ -1132,7 +1201,6 @@
         cpu: seedHistory(DEVICE.cpu, 8, HIST_LEN),
     };
 
-    /* ============ HELPERS ============ */
     function smoothPath(points, w, h, min, max, opts){
         opts = opts || {};
         const marginX = opts.marginX || 0;
@@ -1159,29 +1227,60 @@
         return {d, pts};
     }
 
+    function hexToRgb(hex){
+        const h = hex.replace('#','');
+        const full = h.length===3 ? h.split('').map(c=>c+c).join('') : h;
+        const num = parseInt(full,16);
+        return [(num>>16)&255,(num>>8)&255,num&255];
+    }
+
     function renderChart(svgId, points, color, min, max, labelFn){
         const svg = document.getElementById(svgId);
         if(!svg || points.length<2) return;
         const w=320,h=150;
-        // marginX keeps the end-of-line value bubble fully inside the SVG on narrow (mobile) cards;
-        // topPad reserves room above the highest point so the bubble never overlaps the chart header.
         const {d,pts} = smoothPath(points, w, h, min, max, {marginX:26, topPad:44, bottomPad:14});
         const areaD = d + ` L ${w},${h} L 0,${h} Z`;
         const last = pts[pts.length-1];
         const gid = svgId+'grad';
+        const glowId = svgId+'glow';
+        const lineGradId = svgId+'lineGrad';
+        const [r,g,b] = hexToRgb(color);
+        const rgb = `${r},${g},${b}`;
         const lastLabel = labelFn ? labelFn(points[points.length-1]) : Math.round(points[points.length-1]);
+        const minIdx = points.indexOf(Math.min(...points));
+        const maxIdx = points.indexOf(Math.max(...points));
         svg.innerHTML = `
-    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${color}" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="${color}" stop-opacity="0"/>
-    </linearGradient></defs>
+    <defs>
+      <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="rgba(${rgb},.5)"/>
+        <stop offset="55%" stop-color="rgba(${rgb},.14)"/>
+        <stop offset="100%" stop-color="rgba(${rgb},0)"/>
+      </linearGradient>
+      <linearGradient id="${lineGradId}" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="rgba(${rgb},.35)"/>
+        <stop offset="100%" stop-color="${color}"/>
+      </linearGradient>
+      <filter id="${glowId}" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="3.2" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
     ${[0,0.25,0.5,0.75,1].map(f=>`<line class="grid-line" x1="0" y1="${h*f}" x2="${w}" y2="${h*f}"/>`).join('')}
     <path class="chart-fill" d="${areaD}" fill="url(#${gid})"/>
-    <path class="chart-line" d="${d}" stroke="${color}"/>
-    ${pts.map((p,i)=> i===pts.length-1 ? '' : `<circle cx="${p[0]}" cy="${p[1]}" r="2.2" fill="${color}" opacity="0.55"/>`).join('')}
-    <circle cx="${last[0]}" cy="${last[1]}" r="4" fill="${color}"/>
-    <rect x="${last[0]-24}" y="${last[1]-28}" width="48" height="20" rx="9" fill="${color}"/>
-    <text class="value-bubble" x="${last[0]}" y="${last[1]-14}" text-anchor="middle">${lastLabel}</text>
+    <path class="chart-line" d="${d}" stroke="url(#${lineGradId})" filter="url(#${glowId})"/>
+    ${pts.map((p,i)=>{
+            if(i===pts.length-1) return '';
+            const extra = (i===minIdx || i===maxIdx) ? `<circle cx="${p[0]}" cy="${p[1]}" r="3.4" fill="none" stroke="${color}" stroke-width="1.3" opacity=".85"/>` : '';
+            return `<circle cx="${p[0]}" cy="${p[1]}" r="2.1" fill="${color}" opacity="0.5"/>${extra}`;
+        }).join('')}
+    <circle cx="${last[0]}" cy="${last[1]}" r="9" fill="${color}" opacity="0.18"><animate attributeName="r" values="6;11;6" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".28;.05;.28" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="${last[0]}" cy="${last[1]}" r="4.2" fill="${color}" filter="url(#${glowId})"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="2" fill="#fff"/>
+    <rect x="${last[0]-25}" y="${last[1]-30}" width="50" height="21" rx="10.5" fill="${color}" filter="url(#${glowId})"/>
+    <text class="value-bubble" x="${last[0]}" y="${last[1]-15}" text-anchor="middle">${lastLabel}</text>
   `;
     }
 
@@ -1222,7 +1321,6 @@
     function fmtTemp(c){ return tempUnit==='C' ? Math.round(c) : Math.round(cToF(c)); }
     function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
 
-    /* ============ FULL RENDER ============ */
     function renderAll(){
         const d = DEVICE;
 
@@ -1340,7 +1438,6 @@
         document.getElementById('gaugeLabelRight').textContent = tempUnit==='C' ? '100°C' : '212°F';
     }
 
-    /* Detay modaldaki özet satırlarını güncelle */
     function renderDetailStats(d){
         const dBattery = document.getElementById('dBattery');
         const dSignal = document.getElementById('dSignal');
@@ -1368,7 +1465,6 @@
     }
 
     function stampBoot(){
-        // Cihazın uptime metnine göre yaklaşık son açılış zamanını hesapla (gün/saat/dakika Türkçe format)
         const m = DEVICE.uptime.match(/(\d+)g\s*(\d+)s\s*(\d+)d/);
         let bootDate = new Date();
         if(m){
@@ -1378,7 +1474,6 @@
         document.getElementById('infoBoot').textContent = bootDate.toLocaleDateString('tr-TR',{day:'2-digit',month:'short'}) + ' · ' + bootDate.toTimeString().slice(0,5);
     }
 
-    /* ============ NOTIFICATIONS / THRESHOLD ALERTS ============ */
     let notifications = [];
     let warnState = { temp:false, battery:false, signal:false };
     function addNotification(title, desc){
@@ -1408,7 +1503,6 @@
         else if(Math.abs(d.signal)<=85) warnState.signal=false;
     }
 
-    /* ============ FIREBASE REALTIME DATABASE BAĞLANTISI ============ */
     const firebaseConfig = {
         apiKey: "AIzaSyBV7jtoXPBcPdclcBseOK39wJsSXUxLpg4",
         databaseURL: "https://atamossocket-default-rtdb.firebaseio.com",
@@ -1428,7 +1522,6 @@
         el.innerHTML = `<span class="dot ${state==='ok'||state==='demo'?'pulse':''}"></span>${text}`;
     }
 
-    // Bağlantı durumu göstergesi — sakin ve göz yormayan, "bağlantı koptu / yeniden deneniyor" uyarısı yok
     db.ref('.info/connected').on('value', (snap)=>{
         fbConnected = snap.val() === true;
         if(demoMode) return;
@@ -1440,9 +1533,6 @@
         }
     });
 
-    // "tabletActions" altındaki telemetri verisini canlı dinle
-    // Not: Test modu da artık aynı gerçek yola (tabletActions) yazdığı için
-    // bu tek dinleyici hem gerçek cihaz verisini hem de test verisini işler.
     tabletActionsRef.on('value', (snapshot)=>{
         if(!live) return;
         const data = snapshot.val();
@@ -1451,10 +1541,6 @@
         }
     });
 
-    /* ============ LIVE SCREEN MIRROR ============ */
-    // Tablet ekran görüntüsünü base64 olarak "tabletActions/screen" altına yazar
-    // (örn: { image: "data:image/jpeg;base64,...", updatedAt: 172839.. }).
-    // Panel bu yolu canlı dinler ve gelen kareyi doğrudan img etiketine basar.
     const screenImgEl = document.getElementById('screenImg');
     const screenEmptyEl = document.getElementById('screenEmpty');
     const screenLiveTag = document.getElementById('screenLiveTag');
@@ -1480,7 +1566,6 @@
         screenEmptyEl.style.display = 'none';
         screenLiveTag.style.display = 'flex';
 
-        // Detay modalındaki büyük ekranı da aynı kareyle güncelle
         screenImgLgEl.src = dataUrl;
         screenImgLgEl.style.display = 'block';
         screenEmptyLgEl.style.display = 'none';
@@ -1493,11 +1578,13 @@
         if(val) applyScreenFrame(val);
     });
 
-    /* ============ DETAYLI İZLEME MODALI ============ */
     const detailBtn = document.getElementById('detailBtn');
     const tabletFrameSm = document.getElementById('tabletFrameSm');
     const detailModalOverlay = document.getElementById('detailModalOverlay');
     const detailCloseBtn = document.getElementById('detailCloseBtn');
+    const detailInfoToggleBtn = document.getElementById('detailInfoToggleBtn');
+    const detailInfoToggleLabel = document.getElementById('detailInfoToggleLabel');
+    const detailInfoCol = document.getElementById('detailInfoCol');
 
     function openDetailModal(){
         renderDetailStats(DEVICE);
@@ -1513,9 +1600,18 @@
     detailBtn.addEventListener('click', (e)=>{ e.stopPropagation(); openDetailModal(); });
     detailCloseBtn.addEventListener('click', closeDetailModal);
     detailModalOverlay.addEventListener('click', (e)=>{ if(e.target===detailModalOverlay) closeDetailModal(); });
-    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && detailModalOverlay.classList.contains('show')) closeDetailModal(); });
+    detailInfoToggleBtn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        const showing = detailInfoCol.classList.toggle('show');
+        detailInfoToggleBtn.classList.toggle('active', showing);
+        detailInfoToggleLabel.textContent = showing ? 'Bilgileri Gizle' : 'Bilgileri Göster';
+        sfxTap();
+    });
+    document.addEventListener('keydown', (e)=>{
+        if(e.key==='Escape' && detailModalOverlay.classList.contains('show')) closeDetailModal();
+        if(e.key==='Escape' && mapModalOverlay.classList.contains('show')) closeMapModal();
+    });
 
-    /* ============ 3D TABLET — mouse/touch ile çevirme ============ */
     (function initTablet3D(){
         const inner = document.getElementById('tablet3dInner');
         if(!inner) return;
@@ -1555,7 +1651,6 @@
         inner.addEventListener('touchend', up);
     })();
 
-    /* ============ TEST / DEMO MODE ============ */
     const testBtn = document.getElementById('testBtn');
     const testBadge = document.getElementById('testBadge');
 
@@ -1563,7 +1658,6 @@
         return clamp(val + (Math.random()-0.5)*spread, min, max);
     }
 
-    // Basit SVG tabanlı sahte ekran görüntüsü üretip base64'e çevirir (test modu için)
     function generateFakeScreenDataUrl(){
         const hue = Math.floor(Math.random()*360);
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="220" height="300">
@@ -1616,11 +1710,7 @@
                 battHealth: `İyi (%${battHealthPct})`,
                 updatedAt: Date.now()
             };
-            // Gerçek cihaz verisiyle aynı yola yazılır — panel bu veriyi normal
-            // dinleyici (tabletActionsRef.on('value')) üzerinden çeker, ayrı bir
-            // test dalı veya sahte görünüm kullanılmaz.
             tabletActionsRef.update(testData).catch(()=>{});
-            // Ekran yansıtmayı da aynı gerçek yola (tabletActions/screen) yazarak test eder
             tabletScreenRef.set({ image: generateFakeScreenDataUrl(), updatedAt: Date.now() }).catch(()=>{});
         }, Math.max(800, settings.rateMs));
     }
@@ -1637,7 +1727,6 @@
         if(demoMode){ stopDemoMode(); sfxOff(); } else { startDemoMode(); sfxOn(); }
     });
 
-    /* ============ INTERACTIONS ============ */
     const liveBtn = document.getElementById('liveBtn');
     liveBtn.addEventListener('click', ()=>{
         live = !live;
@@ -1655,13 +1744,11 @@
     const settingsBtn = document.getElementById('settingsBtn');
     const settingsPanel = document.getElementById('settingsPanel');
 
-    // Panelleri doğrudan <body> altına taşı — herhangi bir üst elemanın
-    // (transform/overflow/stacking context) paneli gizlemesini imkansız kılar.
     document.body.appendChild(bellPanel);
     document.body.appendChild(settingsPanel);
 
     function positionPanel(panel, anchorBtn){
-        if(isMobileViewport()) return; // mobilde CSS alt-sayfa (bottom sheet) konumlandırır
+        if(isMobileViewport()) return;
         const r = anchorBtn.getBoundingClientRect();
         panel.style.top = Math.round(r.bottom + 8) + 'px';
         panel.style.right = Math.round(window.innerWidth - r.right) + 'px';
@@ -1757,7 +1844,7 @@
         document.querySelectorAll('#rateSeg button').forEach(b=>b.classList.toggle('active', b===btn));
         const ms = parseInt(btn.getAttribute('data-ms'));
         settings.rateMs = ms; saveSettings();
-        if(demoMode){ startDemoMode(); } // yeni hızla yeniden başlat
+        if(demoMode){ startDemoMode(); }
         sfxTap();
     });
 
@@ -1768,7 +1855,6 @@
         const newLen = parseInt(btn.getAttribute('data-len'));
         settings.histLen = newLen; saveSettings();
         HIST_LEN = newLen;
-        // mevcut geçmişi yeni uzunluğa göre yeniden boyutlandır
         function resize(arr, base){
             if(arr.length===newLen) return arr;
             if(arr.length>newLen) return arr.slice(arr.length-newLen);
@@ -1868,7 +1954,6 @@
 
     function applyTelemetry(data, opts){
         opts = opts || {};
-        // basit doğrulama — sağlıksız/eksik veri paneli bozmasın
         const clean = {};
         if(typeof data.battery==='number') clean.battery = clamp(Math.round(data.battery),0,100);
         if(typeof data.signal==='number') clean.signal = clamp(Math.round(data.signal),-130,-20);
@@ -1965,28 +2050,37 @@
         stampUpdated();
     }
 
-    /* ============ IP → ÜLKE BAYRAĞI & HARİTA KONUMU ============ */
     const ipFlagBtn = document.getElementById('ipFlagBtn');
+    const ipFlagImg = document.getElementById('ipFlagImg');
+    const ipFlagPlaceholder = document.getElementById('ipFlagPlaceholder');
+    const ipLocBtn = document.getElementById('ipLocBtn');
+    const mapModalOverlay = document.getElementById('mapModalOverlay');
+    const mapIframe = document.getElementById('mapIframe');
     const ipGeoCache = {};
     let lastLookedUpIp = null;
 
-    function countryCodeToFlagEmoji(cc){
-        if(!cc || cc.length !== 2) return '🏳️';
-        return String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt(0)));
-    }
     function isPrivateIp(ip){
         return /^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.|169\.254\.|0\.|::1|localhost)/.test(ip);
     }
-    function setFlagBtnState(emoji, title, lat, lon){
-        ipFlagBtn.textContent = emoji;
+    function setFlagBtnState(cc, title, lat, lon){
+        const isValidCc = typeof cc === 'string' && /^[A-Za-z]{2}$/.test(cc);
+        if(isValidCc){
+            ipFlagImg.src = `https://flagcdn.com/w40/${cc.toLowerCase()}.png`;
+            ipFlagImg.alt = cc.toUpperCase();
+            ipFlagImg.style.display = 'block';
+            ipFlagPlaceholder.style.display = 'none';
+        } else {
+            ipFlagImg.style.display = 'none';
+            ipFlagPlaceholder.style.display = 'flex';
+            ipFlagPlaceholder.textContent = cc==='home' ? '🏠' : cc==='loading' ? '🌐' : '🏳️';
+        }
         ipFlagBtn.title = title;
-        ipFlagBtn.dataset.lat = lat || '';
-        ipFlagBtn.dataset.lon = lon || '';
-        ipFlagBtn.disabled = !(lat && lon);
+        ipLocBtn.title = (lat && lon) ? title : 'Konum bilgisi yok';
+        ipLocBtn.dataset.lat = lat || '';
+        ipLocBtn.dataset.lon = lon || '';
+        ipLocBtn.disabled = !(lat && lon);
     }
 
-    // Birincil sağlayıcı: ipwho.is (https, anahtarsız, CORS-uyumlu).
-    // Başarısız olursa ipapi.co'ya düşer — tek sağlayıcıya bağımlı kalınmaz.
     async function fetchGeoPrimary(ip){
         const res = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}`);
         const data = await res.json();
@@ -2021,15 +2115,15 @@
         lastLookedUpIp = ip;
 
         if(isPrivateIp(ip)){
-            setFlagBtnState('🏠', 'Yerel ağ adresi — genel konum bilgisi yok', null, null);
+            setFlagBtnState('home', 'Yerel ağ adresi — genel konum bilgisi yok', null, null);
             return;
         }
         if(ipGeoCache[ip]){
             const g = ipGeoCache[ip];
-            setFlagBtnState(countryCodeToFlagEmoji(g.country_code), `${g.country_name||'Bilinmeyen ülke'}${g.city ? ' · '+g.city : ''} — haritada aç`, g.latitude, g.longitude);
+            setFlagBtnState(g.country_code, `${g.country_name||'Bilinmeyen ülke'}${g.city ? ' · '+g.city : ''} — haritada aç`, g.latitude, g.longitude);
             return;
         }
-        setFlagBtnState('🌐', 'Konum bilgisi yükleniyor…', null, null);
+        setFlagBtnState('loading', 'Konum bilgisi yükleniyor…', null, null);
         try{
             let geo = null;
             try{ geo = await fetchGeoPrimary(ip); }catch(e){ geo = null; }
@@ -2037,24 +2131,33 @@
 
             if(geo){
                 ipGeoCache[ip] = geo;
-                setFlagBtnState(countryCodeToFlagEmoji(geo.country_code), `${geo.country_name||'Bilinmeyen ülke'}${geo.city ? ' · '+geo.city : ''} — haritada aç`, geo.latitude, geo.longitude);
+                setFlagBtnState(geo.country_code, `${geo.country_name||'Bilinmeyen ülke'}${geo.city ? ' · '+geo.city : ''} — haritada aç`, geo.latitude, geo.longitude);
             } else {
-                setFlagBtnState('🏳️', 'Konum bulunamadı', null, null);
+                setFlagBtnState('none', 'Konum bulunamadı', null, null);
             }
         }catch(e){
-            setFlagBtnState('🏳️', 'Konum bilgisi alınamadı', null, null);
+            setFlagBtnState('none', 'Konum bilgisi alınamadı', null, null);
         }
     }
-    ipFlagBtn.addEventListener('click', (e)=>{
-        e.stopPropagation();
-        const lat = ipFlagBtn.dataset.lat, lon = ipFlagBtn.dataset.lon;
-        if(lat && lon){
-            window.open(`https://www.google.com/maps?q=${lat},${lon}`, '_blank', 'noopener');
-        }
-        sfxTap();
-    });
 
-    /* ============ INIT ============ */
+    function openMapModal(lat, lon){
+        mapIframe.src = `https://maps.google.com/maps?q=${lat},${lon}&z=12&output=embed`;
+        mapModalOverlay.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMapModal(){
+        mapModalOverlay.classList.remove('show');
+        mapIframe.src = '';
+        document.body.style.overflow = '';
+    }
+    ipLocBtn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        const lat = ipLocBtn.dataset.lat, lon = ipLocBtn.dataset.lon;
+        if(lat && lon){ openMapModal(lat, lon); sfxTap(); }
+    });
+    document.getElementById('mapCloseBtn').addEventListener('click', ()=>{ closeMapModal(); sfxTap(); });
+    mapModalOverlay.addEventListener('click', (e)=>{ if(e.target===mapModalOverlay){ closeMapModal(); sfxTap(); } });
+
     function initSettingsUI(){
         const darkOn = document.body.getAttribute('data-theme') === 'dark';
         document.getElementById('darkSwitch').classList.toggle('on', darkOn);
