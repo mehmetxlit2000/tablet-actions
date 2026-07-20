@@ -363,7 +363,7 @@
         .detail-btn .icon{width:14px;height:14px;}
         .detail-btn:hover{color:var(--purple);border-color:var(--purple);box-shadow:0 6px 16px -8px rgba(124,92,255,.5);}
         .detail-btn:active{transform:scale(.96);}
-        .mirror-body{display:flex;justify-content:center;align-items:center;flex:1;}
+        .mirror-body{display:flex; flex-direction: column; justify-content:center;align-items:center;flex:1;}
 
         .tablet-3d-scene{width:174px;height:296px;flex-shrink:0;margin:0 auto;perspective:1000px;}
         .tablet-3d-inner{
@@ -613,6 +613,110 @@
             .h-score{font-size:12px;}
             .value{font-size:28px !important;}
         }
+
+
+        /* --- Trend okları --- */
+        .trend-badge{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:6px;}
+        .trend-badge.up{background:rgba(34,197,139,.15);color:var(--green);}
+        .trend-badge.down{background:rgba(255,97,97,.15);color:var(--red);}
+        .trend-badge.flat{background:var(--track-bg);color:var(--ink-faint);}
+        .trend-badge .icon{width:11px;height:11px;}
+
+        /* --- Ekran görüntüsü galerisi --- */
+        .gallery-strip{display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding-bottom:4px;}
+        .gallery-thumb{
+            width:44px;height:76px;border-radius:8px;overflow:hidden;flex-shrink:0;cursor:pointer;
+            border:2px solid var(--card-border);background:#000;position:relative;transition:border-color .15s ease,transform .15s ease;
+        }
+        .gallery-thumb:hover{border-color:var(--purple);transform:translateY(-2px);}
+        .gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+        .gallery-thumb .g-time{position:absolute;bottom:0;left:0;right:0;font-size:6.5px;font-weight:800;color:#fff;background:rgba(0,0,0,.55);text-align:center;padding:1px 0;}
+        .gallery-empty{font-size:10.5px;color:var(--ink-faint);font-weight:600;padding:8px 0;}
+
+        /* --- Galeri büyük görünüm --- */
+        .gallery-modal-img{max-width:100%;max-height:70vh;border-radius:16px;display:block;margin:0 auto;}
+        .gallery-modal-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;}
+
+        /* --- Klavye kısayolları paneli --- */
+        .shortcuts-list{display:flex;flex-direction:column;gap:10px;}
+        .shortcuts-list .sc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--ink-soft);font-weight:600;}
+        .kbd{
+            display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 7px;
+            border-radius:7px;background:var(--surface-soft);border:1px solid var(--card-border);
+            font-family:'SFMono-Regular',Consolas,monospace;font-size:11px;font-weight:700;color:var(--ink);
+            box-shadow:0 2px 0 var(--card-border);
+        }
+
+        /* --- Tam ekran ekran yansıtma --- */
+        .tablet-frame-lg.fullscreen-mode{
+            position:fixed;inset:0;width:100vw;height:100vh;border-radius:0;z-index:10050;
+            display:flex;align-items:center;justify-content:center;padding:0;background:#000;
+        }
+        .tablet-frame-lg.fullscreen-mode .tablet-screen-lg{width:min(92vw, 92vh*0.57);height:min(92vh, 92vw*1.75);border-radius:20px;}
+        .fullscreen-exit-btn{
+            position:fixed;top:18px;right:18px;z-index:10060;width:40px;height:40px;border-radius:12px;
+            background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;
+            display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);
+        }
+        .fullscreen-exit-btn.show{display:flex;}
+
+        /* --- Pil süresi tahmini --- */
+        .battery-eta{margin-top:6px;font-size:11px;color:var(--ink-faint);font-weight:600;display:flex;align-items:center;gap:5px;}
+        .battery-eta .icon{width:12px;height:12px;}
+
+        /* --- Günlük özet --- */
+        .summary-card{display:flex;flex-direction:column;gap:10px;}
+        .summary-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--surface-soft);border:1px solid var(--card-border);border-radius:12px;}
+        .summary-row .sr-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink-soft);}
+        .summary-row .sr-label .icon{width:14px;height:14px;}
+        .summary-row .sr-values{display:flex;gap:14px;font-size:12px;font-weight:800;}
+        .summary-row .sr-values span{display:flex;flex-direction:column;align-items:center;gap:1px;}
+        .summary-row .sr-values small{font-size:9px;color:var(--ink-faint);font-weight:700;text-transform:uppercase;}
+
+        /* --- Ekran Parlaklığı: Güneş + Dimmer --- */
+        .brightness-widget{display:flex;flex-direction:column;gap:18px;}
+        .brightness-top-row{display:flex;align-items:center;gap:16px;}
+        .sun-icon-glow{
+            width:56px;height:56px;border-radius:50%;flex-shrink:0;
+            display:flex;align-items:center;justify-content:center;position:relative;
+            background:radial-gradient(circle, rgba(255,176,32,var(--glow,.35)) 0%, transparent 70%);
+            transition:background .5s ease;
+        }
+        .sun-icon-glow svg{width:28px;height:28px;color:#ffb020;display:block;}
+        .brightness-readout{display:flex;flex-direction:column;gap:6px;}
+        .brightness-readout b{font-size:30px;font-weight:800;letter-spacing:-1px;color:var(--ink);line-height:1;}
+        .brightness-readout b span{font-size:15px;font-weight:700;color:var(--ink-faint);margin-left:1px;}
+        .brightness-auto-chip{
+            align-self:flex-start;display:inline-flex;align-items:center;font-size:10px;font-weight:800;
+            padding:3px 9px;border-radius:999px;background:rgba(124,92,255,.14);color:var(--purple);letter-spacing:.3px;
+        }
+        .brightness-auto-chip.manual{background:var(--track-bg);color:var(--ink-faint);}
+
+        .brightness-slider-track{position:relative;height:10px;border-radius:999px;background:var(--track-bg);}
+        .brightness-slider-fill{position:absolute;top:0;left:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffd166,#ffb020);transition:width .6s cubic-bezier(.4,0,.2,1);}
+        .brightness-slider-thumb{
+            position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;
+            border:3px solid #ffb020;box-shadow:0 2px 8px -1px rgba(255,176,32,.6);
+            transform:translate(-50%,-50%);transition:left .6s cubic-bezier(.4,0,.2,1);
+        }
+        .brightness-scale-labels{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink-faint);font-weight:700;}
+
+        /* --- Termal Kısılma: Nabız Şeridi --- */
+        .throttle-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+        .throttle-status-pill{
+            display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;
+            padding:6px 13px;border-radius:999px;background:rgba(34,197,139,.15);color:var(--green);
+            transition:background .3s ease,color .3s ease;
+        }
+        .throttle-status-pill.active{background:rgba(255,97,97,.16);color:var(--red);}
+        .throttle-status-pill .icon{width:14px;height:14px;}
+        .throttle-status-pill .icon.spin{animation:throttleSpin 1.4s linear infinite;}
+        @keyframes throttleSpin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+        .throttle-event-count{font-size:11px;color:var(--ink-faint);font-weight:700;}
+        .pulse-strip{display:flex;align-items:flex-end;gap:3px;height:60px;width:100%;}
+        .pulse-bar{flex:1;border-radius:3px 3px 1px 1px;background:var(--track-bg);transition:height .5s cubic-bezier(.4,0,.2,1), background .4s ease;min-height:4px;}
+        .pulse-bar.hot{background:linear-gradient(180deg,#ff8a8a,var(--red));box-shadow:0 0 10px -2px rgba(255,97,97,.7);}
+        .pulse-strip-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--ink-faint);font-weight:700;margin-top:6px;}
     </style>
 </head>
 <body data-theme="dark">
@@ -628,6 +732,8 @@
 <div class="bg-orb o2"></div>
 <div class="panel-backdrop" id="panelBackdrop"></div>
 <div class="wrap">
+
+
 
     <div class="topbar fade-in">
         <div class="device-id">
@@ -769,6 +875,7 @@
                 <div class="card-head"><span class="icon-chip" style="--chip-bg:rgba(124,92,255,.14);--chip-fg:var(--purple);"><span class="icon" id="icBattery"></span></span>Şarj Durumu</div>
                 <div class="value" id="batteryValue">87<sup>%</sup></div>
                 <div class="sub" style="color:var(--purple);"><span class="icon" id="icBolt"></span><span id="batterySub">Şarj oluyor</span></div>
+                <div class="battery-eta" id="batteryEta"></div>
             </div>
             <div class="ring-wrap">
                 <svg viewBox="0 0 118 118">
@@ -887,6 +994,9 @@
                         </div>
                     </div>
                 </div>
+                <div class="gallery-strip" id="galleryStrip">
+                    <div class="gallery-empty" id="galleryEmpty">Henüz kare kaydedilmedi</div>
+                </div>
             </div>
         </div>
 
@@ -961,6 +1071,39 @@
         </div>
     </div>
 
+    <div class="section-eyebrow fade-in">Ekran &amp; Termal</div>
+    <div class="grid2">
+        <div class="card fade-in" style="animation-delay:.44s;--accent-grad:linear-gradient(90deg,#ffd166,var(--orange) 55%,transparent);">
+            <div class="card-head"><span class="icon-chip" style="--chip-bg:rgba(255,209,102,.18);--chip-fg:#e6a800;"><span class="icon" id="icBrightHead"></span></span>Ekran Parlaklığı</div>
+            <div class="brightness-widget">
+                <div class="brightness-top-row">
+                    <div class="sun-icon-glow" id="sunIconGlow"><span id="sunIconInner"></span></div>
+                    <div class="brightness-readout">
+                        <b id="brightnessVal">70<span>%</span></b>
+                        <span class="brightness-auto-chip" id="brightnessAutoChip">OTOMATİK</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="brightness-slider-track">
+                        <div class="brightness-slider-fill" id="brightnessFill"></div>
+                        <div class="brightness-slider-thumb" id="brightnessThumb"></div>
+                    </div>
+                    <div class="brightness-scale-labels"><span>0%</span><span>50%</span><span>100%</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-in" style="animation-delay:.48s;--accent-grad:linear-gradient(90deg,var(--red),var(--orange) 55%,transparent);">
+            <div class="card-head"><span class="icon-chip" style="--chip-bg:rgba(255,97,97,.14);--chip-fg:var(--red);"><span class="icon" id="icThrottleHead"></span></span>Termal Kısılma</div>
+            <div class="throttle-status-row">
+                <span class="throttle-status-pill" id="throttleStatusPill"><span class="icon" id="icThrottleStatus"></span><span id="throttleStatusText">Normal</span></span>
+                <span class="throttle-event-count" id="throttleEventCount">Son periyotta 0 olay</span>
+            </div>
+            <div class="pulse-strip" id="pulseStrip"></div>
+            <div class="pulse-strip-labels" id="pulseStripLabels"></div>
+        </div>
+    </div>
+
     <div class="section-eyebrow fade-in">Sistem Özeti</div>
 
     <div class="stats-strip fade-in" style="animation-delay:.35s;">
@@ -1003,16 +1146,61 @@
             <div class="mini-sub" id="lastUpdateDate"></div>
         </div>
     </div>
-
+    <div class="section-eyebrow fade-in">Günlük Özet</div>
+    <div class="card summary-card fade-in" style="animation-delay:.42s;--accent-grad:linear-gradient(90deg,var(--purple),var(--cyan) 55%,transparent);">
+        <div class="summary-row">
+            <span class="sr-label"><span class="icon" id="icSumBatt"></span>Şarj</span>
+            <span class="sr-values" id="sumBattery"><span>—<small>MIN</small></span><span>—<small>ORT</small></span><span>—<small>MAKS</small></span></span>
+        </div>
+        <div class="summary-row">
+            <span class="sr-label"><span class="icon" id="icSumSignal"></span>Sinyal</span>
+            <span class="sr-values" id="sumSignal"><span>—<small>MIN</small></span><span>—<small>ORT</small></span><span>—<small>MAKS</small></span></span>
+        </div>
+        <div class="summary-row">
+            <span class="sr-label"><span class="icon" id="icSumTemp"></span>Sıcaklık</span>
+            <span class="sr-values" id="sumTemp"><span>—<small>MIN</small></span><span>—<small>ORT</small></span><span>—<small>MAKS</small></span></span>
+        </div>
+    </div>
     <div class="footer-note">Tüm veriler Firebase Realtime Database üzerinden anlık olarak güncellenmektedir.</div>
 </div>
+<div class="detail-modal-overlay" id="galleryModalOverlay">
+    <div class="detail-modal" style="max-width:480px;">
+        <div class="detail-modal-head">
+            <h3><span class="icon" id="icGalleryHead"></span>Ekran Görüntüsü</h3>
+            <button class="detail-close-btn" id="galleryCloseBtn"></button>
+        </div>
+        <img class="gallery-modal-img" id="galleryModalImg" alt="Büyütülmüş ekran görüntüsü">
+        <div class="gallery-modal-actions">
+            <button class="mini-action-btn" id="galleryDownloadBtn">İndir</button>
+        </div>
+    </div>
+</div>
 
+<div class="detail-modal-overlay" id="shortcutsModalOverlay">
+    <div class="detail-modal" style="max-width:380px;">
+        <div class="detail-modal-head">
+            <h3><span class="icon" id="icShortcutsHead"></span>Klavye Kısayolları</h3>
+            <button class="detail-close-btn" id="shortcutsCloseBtn"></button>
+        </div>
+        <div class="shortcuts-list">
+            <div class="sc-row"><span>Canlı yayını duraklat/başlat</span><span class="kbd">Space</span></div>
+            <div class="sc-row"><span>Ekranı tam ekran yap</span><span class="kbd">F</span></div>
+            <div class="sc-row"><span>Bildirimleri aç/kapat</span><span class="kbd">B</span></div>
+            <div class="sc-row"><span>Ayarları aç/kapat</span><span class="kbd">S</span></div>
+            <div class="sc-row"><span>Bu listeyi göster</span><span class="kbd">?</span></div>
+            <div class="sc-row"><span>Açık pencereleri kapat</span><span class="kbd">Esc</span></div>
+        </div>
+    </div>
+</div>
+
+<button class="fullscreen-exit-btn" id="fullscreenExitBtn"></button>
 <div class="detail-modal-overlay" id="detailModalOverlay">
     <div class="detail-modal">
         <div class="detail-modal-head">
             <h3><span class="icon" id="icDetailHead"></span>Detaylı İzleme</h3>
             <div class="detail-head-actions">
                 <button class="detail-info-toggle-btn" id="detailInfoToggleBtn"><span class="icon" id="icDetailInfoToggle"></span><span id="detailInfoToggleLabel">Bilgileri Göster</span></button>
+                <button class="detail-info-toggle-btn" id="fullscreenBtn"><span class="icon" id="icFullscreen"></span><span>Tam Ekran</span></button>
                 <button class="detail-close-btn" id="detailCloseBtn"></button>
             </div>
         </div>
@@ -1707,6 +1895,9 @@
                 os: DEVICE.os,
                 cpuModel: DEVICE.cpuModel,
                 gpuModel: DEVICE.gpuModel,
+                brightness: Math.round(randomWalk(DEVICE.brightness, 5, 100, 20)),
+                brightnessAuto: Math.random() > 0.3,
+                throttled: DEVICE.temp >= 46 && Math.random() > 0.4,
                 battHealth: `İyi (%${battHealthPct})`,
                 updatedAt: Date.now()
             };
@@ -2185,6 +2376,442 @@
     initSettingsUI();
     renderAll();
     stampBoot();
+
+    // ============ İKON EKLERİ ============
+    ICONS.gallery = `<svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.7"/><path d="M21 15l-5-5-9 9"/><rect x="7" y="7" width="10" height="10" rx="1.5" transform="translate(2,-2)" opacity="0"/></svg>`;
+    ICONS.keyboard = `<svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h12"/></svg>`;
+    ICONS.trendUp = `<svg class="icon" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>`;
+    ICONS.trendDown = `<svg class="icon" viewBox="0 0 24 24"><path d="M4 7l6 6 4-4 6 8"/><path d="M14 17h6v-6"/></svg>`;
+    ICONS.trendFlat = `<svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16"/></svg>`;
+    ic('icGalleryHead','gallery'); ic('icShortcutsHead','keyboard');
+    document.getElementById('icFullscreen').innerHTML = ICONS.expand;
+    document.getElementById('galleryCloseBtn').innerHTML = ICONS.close;
+    document.getElementById('shortcutsCloseBtn').innerHTML = ICONS.close;
+    document.getElementById('fullscreenExitBtn').innerHTML = ICONS.close;
+
+    // ============ 1) TREND OKLARI ============
+    function renderTrendBadge(elId, points, invertGood){
+        const el = document.getElementById(elId);
+        if(!el || points.length<2) return;
+        const prev = points[points.length-2], cur = points[points.length-1];
+        const diff = cur - prev;
+        const threshold = Math.max(0.5, Math.abs(prev)*0.01);
+        let cls = 'flat', icon = ICONS.trendFlat, text = '±0';
+        if(Math.abs(diff) > threshold){
+            const isUp = diff > 0;
+            const isGood = invertGood ? !isUp : isUp;
+            cls = isGood ? 'up' : 'down';
+            icon = isUp ? ICONS.trendUp : ICONS.trendDown;
+            text = (isUp?'+':'') + Math.round(diff);
+        }
+        el.className = 'trend-badge ' + cls;
+        el.innerHTML = icon + text;
+    }
+    function renderAllTrends(){
+        renderTrendBadge('trendBattery', hist.battery, false);
+        renderTrendBadge('trendSignal', hist.signal, false); // dBm: closer to 0 daha iyi ama basit tutuyoruz
+        renderTrendBadge('trendTemp', hist.temp, true);       // sıcaklıkta düşüş iyi
+        renderTrendBadge('trendCpu', hist.cpu, true);          // CPU düşüşü iyi
+    }
+
+    // batterySub'un yanına trend badge yerleştirmek için mevcut DOM'a ekliyoruz
+    (function injectTrendSlots(){
+        const battSub = document.getElementById('batterySub');
+        if(battSub && !document.getElementById('trendBattery')){
+            const span = document.createElement('span');
+            span.id = 'trendBattery'; span.className='trend-badge flat';
+            battSub.parentElement.appendChild(span);
+        }
+        const sigSub = document.getElementById('signalSub');
+        if(sigSub && !document.getElementById('trendSignal')){
+            const span = document.createElement('span');
+            span.id = 'trendSignal'; span.className='trend-badge flat';
+            sigSub.appendChild(span);
+        }
+        const tempSub = document.getElementById('tempSub');
+        if(tempSub && !document.getElementById('trendTemp')){
+            const span = document.createElement('span');
+            span.id = 'trendTemp'; span.className='trend-badge flat';
+            tempSub.parentElement.appendChild(span);
+        }
+        const cpuHead = document.querySelector('#cpuValue');
+        if(cpuHead && !document.getElementById('trendCpu')){
+            const span = document.createElement('span');
+            span.id = 'trendCpu'; span.className='trend-badge flat'; span.style.marginLeft='6px';
+            cpuHead.parentElement.appendChild(span);
+        }
+    })();
+
+    // ============ 2) EKRAN GÖRÜNTÜSÜ GALERİSİ ============
+    const MAX_GALLERY = 6;
+    let screenGallery = [];
+    function addToGallery(dataUrl){
+        const now = new Date();
+        screenGallery.unshift({ src: dataUrl, time: now.toTimeString().slice(0,5) });
+        if(screenGallery.length > MAX_GALLERY) screenGallery.pop();
+        renderGalleryStrip();
+    }
+    function renderGalleryStrip(){
+        const strip = document.getElementById('galleryStrip');
+        if(!strip) return;
+        if(screenGallery.length===0){
+            strip.innerHTML = '<div class="gallery-empty" id="galleryEmpty">Henüz kare kaydedilmedi</div>';
+            return;
+        }
+        strip.innerHTML = screenGallery.map((g,i)=>`
+        <div class="gallery-thumb" data-idx="${i}">
+            <img src="${g.src}" alt="Kare ${i}">
+            <span class="g-time">${g.time}</span>
+        </div>
+    `).join('');
+        strip.querySelectorAll('.gallery-thumb').forEach(el=>{
+            el.addEventListener('click', ()=>{
+                const idx = parseInt(el.getAttribute('data-idx'));
+                openGalleryModal(screenGallery[idx].src);
+            });
+        });
+    }
+    function openGalleryModal(src){
+        document.getElementById('galleryModalImg').src = src;
+        document.getElementById('galleryModalOverlay').classList.add('show');
+        document.body.style.overflow = 'hidden';
+        sfxTap();
+    }
+    function closeGalleryModal(){
+        document.getElementById('galleryModalOverlay').classList.remove('show');
+        document.body.style.overflow = '';
+        sfxTap();
+    }
+    document.getElementById('galleryCloseBtn').addEventListener('click', closeGalleryModal);
+    document.getElementById('galleryModalOverlay').addEventListener('click', (e)=>{
+        if(e.target.id==='galleryModalOverlay') closeGalleryModal();
+    });
+    document.getElementById('galleryDownloadBtn').addEventListener('click', ()=>{
+        const img = document.getElementById('galleryModalImg');
+        const a = document.createElement('a');
+        a.href = img.src;
+        a.download = `t220-ekran-${Date.now()}.jpg`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        sfxTap();
+    });
+
+    // Mevcut applyScreenFrame fonksiyonunu genişletiyoruz: her yeni kareyi galeriye de ekle
+    const _origApplyScreenFrame = applyScreenFrame;
+    applyScreenFrame = function(payload){
+        _origApplyScreenFrame(payload);
+        let dataUrl = typeof payload === 'string' ? payload : (payload && payload.image);
+        if(dataUrl){
+            if(!/^data:image\//.test(dataUrl)) dataUrl = 'data:image/jpeg;base64,' + dataUrl;
+            addToGallery(dataUrl);
+        }
+    };
+
+    // ============ 3) KLAVYE KISAYOLLARI ============
+    function openShortcutsModal(){
+        document.getElementById('shortcutsModalOverlay').classList.add('show');
+        document.body.style.overflow = 'hidden';
+        sfxTap();
+    }
+    function closeShortcutsModal(){
+        document.getElementById('shortcutsModalOverlay').classList.remove('show');
+        document.body.style.overflow = '';
+        sfxTap();
+    }
+    document.getElementById('shortcutsCloseBtn').addEventListener('click', closeShortcutsModal);
+    document.getElementById('shortcutsModalOverlay').addEventListener('click', (e)=>{
+        if(e.target.id==='shortcutsModalOverlay') closeShortcutsModal();
+    });
+
+    document.addEventListener('keydown', (e)=>{
+        // input/textarea içindeyken kısayolları devre dışı bırak
+        const tag = (e.target && e.target.tagName) || '';
+        if(tag==='INPUT' || tag==='TEXTAREA') return;
+
+        if(e.key===' '){
+            e.preventDefault();
+            liveBtn.click();
+        } else if(e.key==='f' || e.key==='F'){
+            toggleFullscreenMirror();
+        } else if(e.key==='b' || e.key==='B'){
+            bellBtn.click();
+        } else if(e.key==='s' || e.key==='S'){
+            settingsBtn.click();
+        } else if(e.key==='?'){
+            openShortcutsModal();
+        } else if(e.key==='Escape'){
+            if(document.getElementById('galleryModalOverlay').classList.contains('show')) closeGalleryModal();
+            if(document.getElementById('shortcutsModalOverlay').classList.contains('show')) closeShortcutsModal();
+            if(document.querySelector('.tablet-frame-lg.fullscreen-mode')) exitFullscreenMirror();
+        }
+    });
+
+    let fsOriginalParent = null;
+    let fsOriginalNextSibling = null;
+
+    function toggleFullscreenMirror(){
+        const openModalFrame = document.querySelector('.detail-modal-overlay.show .tablet-frame-lg');
+        const alreadyFullscreen = document.body.querySelector(':scope > .tablet-frame-lg.fullscreen-mode');
+        if(alreadyFullscreen){
+            exitFullscreenMirror();
+            return;
+        }
+        if(!openModalFrame){
+            openDetailModal();
+            setTimeout(toggleFullscreenMirror, 260);
+            return;
+        }
+        enterFullscreenMirror(openModalFrame);
+    }
+
+    function enterFullscreenMirror(frame){
+        frame = frame || document.querySelector('.detail-modal-overlay.show .tablet-frame-lg');
+        if(!frame || frame.classList.contains('fullscreen-mode')) return;
+
+        // Transform'lu modal'ın containing-block sorununu aşmak için
+        // elemanı geçici olarak body'nin altına taşıyoruz.
+        fsOriginalParent = frame.parentElement;
+        fsOriginalNextSibling = frame.nextSibling;
+        document.body.appendChild(frame);
+
+        frame.classList.add('fullscreen-mode');
+        document.getElementById('fullscreenExitBtn').classList.add('show');
+        sfxTap();
+    }
+
+    function exitFullscreenMirror(){
+        const frame = document.body.querySelector(':scope > .tablet-frame-lg.fullscreen-mode')
+            || document.querySelector('.tablet-frame-lg.fullscreen-mode');
+        if(!frame) return;
+
+        frame.classList.remove('fullscreen-mode');
+        document.getElementById('fullscreenExitBtn').classList.remove('show');
+
+        // Elemanı ait olduğu yere geri taşı
+        if(fsOriginalParent){
+            if(fsOriginalNextSibling){
+                fsOriginalParent.insertBefore(frame, fsOriginalNextSibling);
+            } else {
+                fsOriginalParent.appendChild(frame);
+            }
+            fsOriginalParent = null;
+            fsOriginalNextSibling = null;
+        }
+        sfxTap();
+    }
+    document.getElementById('fullscreenBtn').addEventListener('click', (e)=>{ e.stopPropagation(); toggleFullscreenMirror(); });
+    document.getElementById('fullscreenExitBtn').addEventListener('click', exitFullscreenMirror);
+
+    // ============ 5) CSV DIŞA AKTARMA ============
+    function exportCSV(){
+        const rows = [['zaman','sarj(%)','sinyal(dBm)','sicaklik(C)','cpu(%)']];
+        const len = hist.battery.length;
+        const now = new Date();
+        for(let i=0;i<len;i++){
+            const t = new Date(now.getTime() - (len-1-i)*60000);
+            rows.push([
+                t.toTimeString().slice(0,8),
+                Math.round(hist.battery[i]),
+                Math.round(hist.signal[i]),
+                Math.round(hist.temp[i]),
+                Math.round(hist.cpu[i])
+            ]);
+        }
+        const csv = rows.map(r=>r.join(',')).join('\n');
+        const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `t220-gecmis-${Date.now()}.csv`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        sfxTap();
+    }
+    // Mevcut ayarlar panelindeki dışa aktarma satırına CSV butonu ekleyelim
+    (function addCsvButton(){
+        const actionRow = document.querySelector('.action-row');
+        if(actionRow && !document.getElementById('exportCsvBtn')){
+            const btn = document.createElement('button');
+            btn.className = 'mini-action-btn';
+            btn.id = 'exportCsvBtn';
+            btn.textContent = 'CSV Aktar';
+            btn.addEventListener('click', exportCSV);
+            actionRow.insertBefore(btn, actionRow.lastElementChild);
+        }
+    })();
+
+    // applyTelemetry her tetiklendiğinde trendleri de güncelle
+    const _origApplyTelemetry = applyTelemetry;
+    applyTelemetry = function(data, opts){
+        _origApplyTelemetry(data, opts);
+        renderAllTrends();
+    };
+    renderAllTrends();
+    // ============ İKON EKLERİ ============
+    ICONS.timer = `<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg>`;
+    ic('icSumBatt','battery'); ic('icSumSignal','signal'); ic('icSumTemp','thermo');
+    document.getElementById('icOverlayToggle') && (document.getElementById('icOverlayToggle').innerHTML = ''); // önceki eklenti yoksa zararsız
+
+    // ============ 1) PİL SÜRESİ TAHMİNİ ============
+    function renderBatteryEta(){
+        const el = document.getElementById('batteryEta');
+        if(!el || hist.battery.length < 3) return;
+        // Son birkaç ölçümün ortalama değişim hızını al (dakika başına %)
+        const n = hist.battery.length;
+        const span = Math.min(5, n-1);
+        const rate = (hist.battery[n-1] - hist.battery[n-1-span]) / span; // %/dakika (yaklaşık)
+        if(Math.abs(rate) < 0.05){
+            el.innerHTML = ICONS.timer + 'Şarj seviyesi sabit';
+            return;
+        }
+        if(rate > 0){
+            const minsToFull = (100 - DEVICE.battery) / rate;
+            el.innerHTML = ICONS.timer + `Tahmini dolma: ~${fmtEtaMinutes(minsToFull)}`;
+        } else {
+            const minsToEmpty = DEVICE.battery / Math.abs(rate);
+            el.innerHTML = ICONS.timer + `Tahmini bitiş: ~${fmtEtaMinutes(minsToEmpty)}`;
+        }
+    }
+    function fmtEtaMinutes(mins){
+        if(!isFinite(mins) || mins <= 0) return '—';
+        if(mins < 60) return `${Math.round(mins)} dk`;
+        const h = Math.floor(mins/60), m = Math.round(mins%60);
+        return `${h} sa ${m} dk`;
+    }
+
+    // ============ 2) SEKME BAŞLIĞI CANLI GÜNCELLEME ============
+    const ORIGINAL_TITLE = document.title;
+    function updateTabTitle(){
+        const chargeIcon = DEVICE.charging ? '⚡' : '🔋';
+        document.title = `${chargeIcon} %${DEVICE.battery} · ${DEVICE.temp}°C — ${ORIGINAL_TITLE}`;
+    }
+    document.addEventListener('visibilitychange', ()=>{
+        if(document.hidden) updateTabTitle();
+        else document.title = ORIGINAL_TITLE;
+    });
+
+    // ============ 3) GÜNLÜK ÖZET (min/ortalama/maks) ============
+    function summarize(arr, decimals){
+        const min = Math.min(...arr), max = Math.max(...arr);
+        const avg = arr.reduce((a,b)=>a+b,0) / arr.length;
+        const f = v => decimals ? v.toFixed(decimals) : Math.round(v);
+        return { min: f(min), avg: f(avg), max: f(max) };
+    }
+    function renderSummaryRow(elId, stats, unit){
+        const el = document.getElementById(elId);
+        if(!el) return;
+        el.innerHTML = `
+        <span>${stats.min}${unit}<small>MIN</small></span>
+        <span>${stats.avg}${unit}<small>ORT</small></span>
+        <span>${stats.max}${unit}<small>MAKS</small></span>
+    `;
+    }
+    function renderDailySummary(){
+        if(hist.battery.length < 2) return;
+        renderSummaryRow('sumBattery', summarize(hist.battery), '%');
+        renderSummaryRow('sumSignal', summarize(hist.signal), '');
+        renderSummaryRow('sumTemp', summarize(hist.temp.map(v=>tempUnit==='C'?v:cToF(v))), tempUnit==='C'?'°C':'°F');
+    }
+
+    // ============ Mevcut fonksiyonlara kanca (hook) takma ============
+    const _origRenderAllForNewFeatures = renderAll;
+    renderAll = function(){
+        _origRenderAllForNewFeatures();
+        renderBatteryEta();
+        updateTabTitle();
+        renderDailySummary();
+    };
+
+    const _origApplyTelemetryForNewFeatures = applyTelemetry;
+    applyTelemetry = function(data, opts){
+        _origApplyTelemetryForNewFeatures(data, opts);
+        renderBatteryEta();
+        updateTabTitle();
+        renderDailySummary();
+    };
+
+    // İlk yükleme için bir kez çalıştır
+    renderBatteryEta();
+    renderDailySummary();
+    // ============ İKON EKLERİ ============
+    ICONS.sun = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>`;
+    ICONS.flame = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3-3 4-3 8a3 3 0 0 0 6 0c0-1.5-1-2-1-3.5 2 1 3 3.5 3 6a5 5 0 0 1-10 0c0-4 3-6 5-10.5z"/></svg>`;
+    ICONS.shieldCheck = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/><path d="M9 12l2 2 4-4"/></svg>`;
+    ic('icBrightHead','sun'); ic('icThrottleHead','flame');
+    document.getElementById('sunIconInner').innerHTML = ICONS.sun;
+
+    // ============ DEVICE varsayılan alanları ============
+    DEVICE.brightness = DEVICE.brightness ?? 70;
+    DEVICE.brightnessAuto = DEVICE.brightnessAuto ?? true;
+    DEVICE.throttled = DEVICE.throttled ?? false;
+    const THROTTLE_TEMP_THRESHOLD = 48; // °C üzeri kısılma varsayımı
+
+    // ============ 1) EKRAN PARLAKLIĞI ============
+    function renderBrightnessWidget(){
+        const pct = clamp(DEVICE.brightness, 0, 100);
+        document.getElementById('brightnessVal').innerHTML = `${Math.round(pct)}<span>%</span>`;
+        document.getElementById('sunIconGlow').style.setProperty('--glow', (0.15 + (pct/100)*0.55).toFixed(2));
+        document.getElementById('brightnessFill').style.width = pct + '%';
+        document.getElementById('brightnessThumb').style.left = pct + '%';
+        const chip = document.getElementById('brightnessAutoChip');
+        chip.textContent = DEVICE.brightnessAuto ? 'OTOMATİK' : 'MANUEL';
+        chip.classList.toggle('manual', !DEVICE.brightnessAuto);
+    }
+
+    // ============ 2) TERMAL KISILMA ============
+    function renderThrottleWidget(){
+        const strip = document.getElementById('pulseStrip');
+        const labelsEl = document.getElementById('pulseStripLabels');
+        if(!strip || hist.temp.length<2) return;
+
+        const bars = hist.temp.map(t=>{
+            const isHot = t >= THROTTLE_TEMP_THRESHOLD;
+            const pct = clamp((t/70)*100, 8, 100);
+            return { isHot, pct };
+        });
+        strip.innerHTML = bars.map(b=>`<div class="pulse-bar ${b.isHot?'hot':''}" style="height:${b.pct}%;"></div>`).join('');
+
+        const hotCount = bars.filter(b=>b.isHot).length;
+        document.getElementById('throttleEventCount').textContent = `Son periyotta ${hotCount} olay`;
+
+        const now = new Date();
+        const step = Math.max(1, Math.ceil(HIST_LEN/4));
+        const labels=[];
+        for(let i=HIST_LEN-1;i>=0;i-=step){
+            labels.push(new Date(now.getTime()-i*60000).toTimeString().slice(0,5));
+        }
+        labelsEl.innerHTML = labels.map(l=>`<span>${l}</span>`).join('');
+
+        const isThrottledNow = DEVICE.throttled || DEVICE.temp >= THROTTLE_TEMP_THRESHOLD;
+        const pill = document.getElementById('throttleStatusPill');
+        const statusIcon = document.getElementById('icThrottleStatus');
+        const statusText = document.getElementById('throttleStatusText');
+        pill.classList.toggle('active', isThrottledNow);
+        statusText.textContent = isThrottledNow ? 'Kısılıyor' : 'Normal';
+        statusIcon.innerHTML = isThrottledNow ? ICONS.flame : ICONS.shieldCheck;
+        statusIcon.classList.toggle('spin', isThrottledNow);
+    }
+
+    // ============ Mevcut fonksiyonlara kanca (hook) ============
+    const _origRenderAllBrightThrottle = renderAll;
+    renderAll = function(){
+        _origRenderAllBrightThrottle();
+        renderBrightnessWidget();
+        renderThrottleWidget();
+    };
+
+    const _origApplyTelemetryBrightThrottle = applyTelemetry;
+    applyTelemetry = function(data, opts){
+        if(typeof data.brightness === 'number') DEVICE.brightness = clamp(Math.round(data.brightness), 0, 100);
+        if(typeof data.brightnessAuto === 'boolean') DEVICE.brightnessAuto = data.brightnessAuto;
+        if(typeof data.throttled === 'boolean') DEVICE.throttled = data.throttled;
+        _origApplyTelemetryBrightThrottle(data, opts);
+        renderBrightnessWidget();
+        renderThrottleWidget();
+    };
+
+    renderBrightnessWidget();
+    renderThrottleWidget();
+
     setInterval(stampUpdated, 1000);
 </script>
 </body>
