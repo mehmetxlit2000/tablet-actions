@@ -1002,7 +1002,7 @@
 
         <div class="card device-info-card" style="--accent-grad:linear-gradient(90deg,var(--purple),var(--blue) 55%,transparent);">
             <div class="info-grid">
-                <div class="info-item"><span class="info-label">Model</span><span class="info-value" id="infoModel">Galaxy T-220</span></div>
+                <div class="info-item"><span class="info-label">Model</span><span class="info-value" id="infoModel">Galaxy</span></div>
                 <div class="info-item"><span class="info-label">Üretici</span><span class="info-value" id="infoManufacturer">Nova Elektronik</span></div>
                 <div class="info-item"><span class="info-label">Seri No</span><span class="info-value mono" id="infoSerial">NE-T220-88213X</span></div>
                 <div class="info-item"><span class="info-label">MAC Adresi</span><span class="info-value mono" id="infoMac">3C:5A:B4:9E:12:F0</span></div>
@@ -1161,7 +1161,6 @@
             <span class="sr-values" id="sumTemp"><span>—<small>MIN</small></span><span>—<small>ORT</small></span><span>—<small>MAKS</small></span></span>
         </div>
     </div>
-    <div class="footer-note">Tüm veriler Firebase Realtime Database üzerinden anlık olarak güncellenmektedir.</div>
 </div>
 <div class="detail-modal-overlay" id="galleryModalOverlay">
     <div class="detail-modal" style="max-width:480px;">
@@ -1722,13 +1721,13 @@
     });
 
     tabletActionsRef.on('value', (snapshot)=>{
-        if(!live) return;
         const data = snapshot.val();
+        console.log('[T220 DEBUG] Firebase\'den gelen ham veri:', data, 'live:', live);
+        if(!live) return;
         if(data && typeof data === 'object'){
             applyTelemetry(data);
         }
     });
-
     const screenImgEl = document.getElementById('screenImg');
     const screenEmptyEl = document.getElementById('screenEmpty');
     const screenLiveTag = document.getElementById('screenLiveTag');
@@ -2143,33 +2142,54 @@
         sfxTap();
     });
 
+    function num(v){
+        if(typeof v==='number' && !isNaN(v)) return v;
+        if(typeof v==='string' && v.trim()!=='' && !isNaN(Number(v))) return Number(v);
+        return null;
+    }
+    function bool(v){
+        if(typeof v==='boolean') return v;
+        if(typeof v==='string'){
+            const s = v.trim().toLowerCase();
+            if(s==='true' || s==='1') return true;
+            if(s==='false' || s==='0') return false;
+        }
+        if(typeof v==='number') return v!==0;
+        return null;
+    }
+    function str(v){
+        return (typeof v==='string' && v.trim()!=='') ? v : null;
+    }
+
     function applyTelemetry(data, opts){
         opts = opts || {};
         const clean = {};
-        if(typeof data.battery==='number') clean.battery = clamp(Math.round(data.battery),0,100);
-        if(typeof data.signal==='number') clean.signal = clamp(Math.round(data.signal),-130,-20);
-        if(typeof data.temp==='number') clean.temp = clamp(data.temp,-10,120);
-        if(typeof data.cpu==='number') clean.cpu = clamp(Math.round(data.cpu),0,100);
-        if(typeof data.ram==='number') clean.ram = clamp(Math.round(data.ram),0,100);
-        if(typeof data.storage==='number') clean.storage = clamp(Math.round(data.storage),0,100);
-        if(typeof data.charging==='boolean') clean.charging = data.charging;
-        if(typeof data.uptime==='string') clean.uptime = data.uptime;
-        if(typeof data.ip==='string') clean.ip = data.ip;
-        if(typeof data.gpu==='number') clean.gpu = clamp(Math.round(data.gpu),0,100);
-        if(typeof data.netDown==='number') clean.netDown = clamp(data.netDown,0,1000);
-        if(typeof data.netUp==='number') clean.netUp = clamp(data.netUp,0,1000);
-        if(typeof data.ping==='number') clean.ping = clamp(Math.round(data.ping),1,999);
-        if(typeof data.model==='string') clean.model = data.model;
-        if(typeof data.manufacturer==='string') clean.manufacturer = data.manufacturer;
-        if(typeof data.serial==='string') clean.serial = data.serial;
-        if(typeof data.mac==='string') clean.mac = data.mac;
-        if(typeof data.fw==='string') clean.fw = data.fw;
-        if(typeof data.hwRev==='string') clean.hwRev = data.hwRev;
-        if(typeof data.connType==='string') clean.connType = data.connType;
-        if(typeof data.os==='string') clean.os = data.os;
-        if(typeof data.cpuModel==='string') clean.cpuModel = data.cpuModel;
-        if(typeof data.gpuModel==='string') clean.gpuModel = data.gpuModel;
-        if(typeof data.battHealth==='string') clean.battHealth = data.battHealth;
+        let n;
+        if((n=num(data.battery))!==null) clean.battery = clamp(Math.round(n),0,100);
+        if((n=num(data.signal))!==null) clean.signal = clamp(Math.round(n),-130,-20);
+        if((n=num(data.temp))!==null) clean.temp = clamp(n,-10,120);
+        if((n=num(data.cpu))!==null) clean.cpu = clamp(Math.round(n),0,100);
+        if((n=num(data.ram))!==null) clean.ram = clamp(Math.round(n),0,100);
+        if((n=num(data.storage))!==null) clean.storage = clamp(Math.round(n),0,100);
+        const ch = bool(data.charging);
+        if(ch!==null) clean.charging = ch;
+        if(str(data.uptime)) clean.uptime = str(data.uptime);
+        if(str(data.ip)) clean.ip = str(data.ip);
+        if((n=num(data.gpu))!==null) clean.gpu = clamp(Math.round(n),0,100);
+        if((n=num(data.netDown))!==null) clean.netDown = clamp(n,0,1000);
+        if((n=num(data.netUp))!==null) clean.netUp = clamp(n,0,1000);
+        if((n=num(data.ping))!==null) clean.ping = clamp(Math.round(n),1,999);
+        if(str(data.model)) clean.model = str(data.model);
+        if(str(data.manufacturer)) clean.manufacturer = str(data.manufacturer);
+        if(str(data.serial)) clean.serial = str(data.serial);
+        if(str(data.mac)) clean.mac = str(data.mac);
+        if(str(data.fw)) clean.fw = str(data.fw);
+        if(str(data.hwRev)) clean.hwRev = str(data.hwRev);
+        if(str(data.connType)) clean.connType = str(data.connType);
+        if(str(data.os)) clean.os = str(data.os);
+        if(str(data.cpuModel)) clean.cpuModel = str(data.cpuModel);
+        if(str(data.gpuModel)) clean.gpuModel = str(data.gpuModel);
+        if(str(data.battHealth)) clean.battHealth = str(data.battHealth);
 
         const prevBattery = [...hist.battery];
         const prevSignal = [...hist.signal];
@@ -2801,9 +2821,12 @@
 
     const _origApplyTelemetryBrightThrottle = applyTelemetry;
     applyTelemetry = function(data, opts){
-        if(typeof data.brightness === 'number') DEVICE.brightness = clamp(Math.round(data.brightness), 0, 100);
-        if(typeof data.brightnessAuto === 'boolean') DEVICE.brightnessAuto = data.brightnessAuto;
-        if(typeof data.throttled === 'boolean') DEVICE.throttled = data.throttled;
+        const nb = num(data.brightness);
+        if(nb!==null) DEVICE.brightness = clamp(Math.round(nb), 0, 100);
+        const ba = bool(data.brightnessAuto);
+        if(ba!==null) DEVICE.brightnessAuto = ba;
+        const th = bool(data.throttled);
+        if(th!==null) DEVICE.throttled = th;
         _origApplyTelemetryBrightThrottle(data, opts);
         renderBrightnessWidget();
         renderThrottleWidget();
