@@ -55,6 +55,9 @@
             transition:background .35s ease, color .35s ease;
             position:relative;
             overflow-x:hidden;
+            &::-webkit-scrollbar {
+                display: none; /* Chrome, Safari ve Edge için */
+            }
         }
         body[data-theme="dark"]{
             background:
